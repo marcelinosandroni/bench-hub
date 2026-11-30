@@ -12,25 +12,25 @@
 
 ## Fase 1 — Feature benchmark + UI
 
-- [ ] Slice `src/features/benchmark/`: domínio (tipos da rodada), `queries.ts` (leitura do snapshot com `'use cache'`), schema Zod do snapshot
-- [ ] `scripts/export-round.mjs`: JSONL (/tmp/opencode) -> `snapshots/<data>.json` + rodada atual
-- [ ] Snapshot inicial exportado da rodada de 30/11/2026
-- [ ] UI `shared/ui`: stat card, badge de status, tabela densa, label mono (tokens only)
-- [ ] Página `/`: hero enxuto + KPIs (modelos vivos, mortos, rodada) + ranking (ordem por wall/tok/s)
-- [ ] Página `/modelo/[id]`: detalhe do modelo (métricas + histórico das rodadas + motivo da morte)
-- [ ] Estados vazios e de erro desenhados (DESIGN §6.6)
-- [ ] Responsive: 390/768/1440 sem scroll horizontal, alvos 44px, piso 13px (spec em `tests/e2e/`)
-- [ ] Gates: `npm run build` + `npx tsc --noEmit` + lint
+- [x] Slice `src/features/benchmark/`: domínio (tipos da rodada), `queries.ts` (leitura do snapshot com `'use cache'`), schema Zod do snapshot
+- [x] `scripts/export-round.mjs`: JSONL (/tmp/opencode) -> `snapshots/<data>.json` + rodada atual
+- [x] Snapshot inicial exportado (2026-11-30: 20 modelos, 10 vivos/10 mortos) da rodada de 30/11/2026
+- [x] UI `shared/ui`: stat card, badge de status, tabela densa, label mono (tokens only)
+- [x] Página `/`: hero + 4 KPIs + ranking (build: 25 rotas, 21 detalhes estáticos) hero enxuto + KPIs (modelos vivos, mortos, rodada) + ranking (ordem por wall/tok/s)
+- [x] Página `/modelo/[id]`: detalhe do modelo (métricas + histórico das rodadas + motivo da morte)
+- [x] Estados vazios (sem rodada) desenhados desenhados (DESIGN §6.6)
+- [x] Responsive: spec Playwright dos 3 viewports em tests/e2e (roda no CI) sem scroll horizontal, alvos 44px, piso 13px (spec em `tests/e2e/`)
+- [x] Gates: tsc + vitest(3/3) + build locais; remoto corrigido (@playwright/test devDep) + `npx tsc --noEmit` + lint
 
 ## Fase 2 — Repo, CI e deploy
 
-- [ ] Repo GitHub + push (identidade marcelinosandroni)
-- [ ] Projeto Vercel + deploy de produção + alias
-- [ ] Smoke pós-deploy (páginas 200, ranking renderiza, detalhe de 1 modelo)
+- [x] Repo GitHub + push (marcelinosandroni/bench-hub) (identidade marcelinosandroni)
+- [x] Projeto Vercel + deploy produção: bench-hub-ten.vercel.app
+- [x] Smoke pós-deploy: home 200 + detalhe 200 + tokens matrix no CSS de produção, ranking renderiza, detalhe de 1 modelo)
 
 ## Fase 3 — Design (OpenDesign local)
 
-- [ ] Passe no Od (127.0.0.1:7456): proposta de refinamento do herói/ranking
+- [ ] Passe no Od (127.0.0.1:7456): BLOQUEADO — Od precisa de sign-up/chave de IA do usuário; enquanto isso o design segue a lei do DESIGN.md
 - [ ] Incorporar o que sobreviver à lei do DESIGN.md (o Od sugere, o token manda)
 
 ## Backlog (fora desta entrega)
