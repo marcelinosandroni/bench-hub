@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE — the law is SDD/DESIGN.md. Tokens live in ./theme.css
+   ONLY. No hex literal is allowed in this file or in a component.
+   Dark only. No light mode. No generic branding.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-surface-base);
+  /* Tier 0 canvas: 1px micro-dot grid (DESIGN §3) */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus: hairline lime, never a thick outline (DESIGN §5 inputs) */
+:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Motion: feedback ≤200ms, drawer ≤400ms; reduced-motion respected (§6.5) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
