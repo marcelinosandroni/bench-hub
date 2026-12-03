@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-03",
+  "provider": "NVIDIA NIM (integrate.api.nvidia.com)",
+  "teto_s": 45,
+  "sequencial": true,
+  "method": "requests stateless, 1 por vez, teto por request; tok/s sobre (wall - ttft)",
+  "models": [
+    {
+      "id": "stepfun-ai/step-5-preview",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 1.18,
+        "ttft": 1.18,
+        "tps_tot": 61.1,
+        "out": 0,
+        "rac": 36
+      },
+      "speed": {
+        "ok": true,
+        "wall": 3.2,
+        "ttft": 3.2,
+        "tps_tot": 114.6,
+        "tps_out": 18.4,
+        "out": 59,
+        "rac": 154,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b",
+      "status": "morto",
+      "fail": "http 404",
+      "health": {
+        "ok": false,
+        "wall": 0.06
+      },
+      "speed": null
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.45,
+        "ttft": 0.45,
+        "tps_tot": 50.9,
+        "out": 3,
+        "rac": 10
+      },
+      "speed": {
+        "ok": true,
+        "wall": 1.28,
+        "ttft": 1.28,
+        "tps_tot": 96.9,
+        "tps_out": 59.4,
+        "out": 76,
+        "rac": 24,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.76,
+        "ttft": 0.76,
+        "tps_tot": 287.3,
+        "out": 3,
+        "rac": 108
+      },
+      "speed": {
+        "ok": true,
+        "wall": 7.58,
+        "ttft": 7.58,
+        "tps_tot": 220.6,
+        "tps_out": 7.5,
+        "out": 57,
+        "rac": 808,
+        "primos": 20
+      }
+    },
+    {
+      "id": "bigcode/starcoder2-15b",
+      "status": "morto",
+      "fail": "http 404",
+      "health": {
+        "ok": false,
+        "wall": 0.05
+      },
+      "speed": null
+    },
+    {
+      "id": "fastino/gliner2-pii",
+      "status": "morto",
+      "fail": "http 422",
+      "health": {
+        "ok": false,
+        "wall": 0.16
+      },
+      "speed": null
+    },
+    {
+      "id": "google/gemma-3-12b-it",
+      "status": "morto",
+      "fail": "http 404",
+      "health": {
+        "ok": false,
+        "wall": 0.09
+      },
+      "speed": null
+    },
+    {
+      "id": "google/gemma-3-4b-it",
+      "status": "morto",
+      "fail": "http 404",
+      "health": {
+        "ok": false,
+        "wall": 0.08
+      },
+      "speed": null
+    },
+    {
+      "id": "minimaxai/minimax-m3.1-flash",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 1.9,
+        "ttft": 1.9,
+        "tps_tot": 35.2,
+        "out": 1,
+        "rac": 33
+      },
+      "speed": null
+    },
+    {
+      "id": "mistralai/mistral-large-4-1t-a52b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 31.55,
+        "ttft": 31.55,
+        "tps_tot": null,
+        "out": 0,
+        "rac": null
+      },
+      "speed": {
+        "ok": true,
+        "wall": 17.68,
+        "ttft": 17.68,
+        "tps_tot": 27.8,
+        "tps_out": 3.4,
+        "out": 60,
+        "rac": 216,
+        "primos": 20
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": false,
+        "wall": 0.11
+      },
+      "speed": {
+        "ok": true,
+        "wall": 17.38,
+        "ttft": 17.38,
+        "tps_tot": 13.1,
+        "tps_out": 3.7,
+        "out": 65,
+        "rac": 81,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/ai-synthetic-video-detector",
+      "status": "morto",
+      "fail": "http 500",
+      "health": {
+        "ok": false,
+        "wall": 0.16
+      },
+      "speed": null
+    },
+    {
+      "id": "nvidia/cosmos-reason2-8b",
+      "status": "morto",
+      "fail": "http 404",
+      "health": {
+        "ok": false,
+        "wall": 0.09
+      },
+      "speed": null
+    },
+    {
+      "id": "nvidia/ising-calibration-1.5-31b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.23,
+        "ttft": 0.23,
+        "tps_tot": 8.6,
+        "out": 2,
+        "rac": null
+      },
+      "speed": {
+        "ok": true,
+        "wall": 1.8,
+        "ttft": 1.8,
+        "tps_tot": 41.7,
+        "tps_out": 41.7,
+        "out": 75,
+        "rac": null,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.41,
+        "ttft": 0.41,
+        "tps_tot": 139.8,
+        "out": 4,
+        "rac": 27
+      },
+      "speed": {
+        "ok": true,
+        "wall": 4.69,
+        "ttft": 4.69,
+        "tps_tot": 182.5,
+        "tps_out": 16.4,
+        "out": 77,
+        "rac": 390,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.22,
+        "ttft": 0.22,
+        "tps_tot": 9.2,
+        "out": 2,
+        "rac": 0
+      },
+      "speed": {
+        "ok": true,
+        "wall": 0.78,
+        "ttft": 0.78,
+        "tps_tot": 71.7,
+        "tps_out": 71.7,
+        "out": 56,
+        "rac": 0,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.51,
+        "ttft": 0.51,
+        "tps_tot": 157.7,
+        "out": 3,
+        "rac": 39
+      },
+      "speed": {
+        "ok": true,
+        "wall": 2.12,
+        "ttft": 2.12,
+        "tps_tot": 283,
+        "tps_out": 35.8,
+        "out": 76,
+        "rac": 262,
+        "primos": 20
+      }
+    },
+    {
+      "id": "nvidia/riva-translate-4b-instruct-v2",
+      "status": "morto",
+      "fail": "conn: The read operation timed out",
+      "health": {
+        "ok": false,
+        "wall": 30.06
+      },
+      "speed": null
+    },
+    {
+      "id": "poolside/laguna-xs-2.1",
+      "status": "vivo",
+      "fail": null,
+      "health": {
+        "ok": true,
+        "wall": 0.1,
+        "ttft": 0.1,
+        "tps_tot": 19.5,
+        "out": 2,
+        "rac": 0
+      },
+      "speed": {
+        "ok": true,
+        "wall": 3.25,
+        "ttft": 3.25,
+        "tps_tot": 23.1,
+        "tps_out": 23.1,
+        "out": 75,
+        "rac": 0,
+        "primos": 20
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3-flash",
+      "status": "morto",
+      "fail": "conn: The read operation timed out",
+      "health": {
+        "ok": false,
+        "wall": 30.07
+      },
+      "speed": null
+    }
+  ]
+}
