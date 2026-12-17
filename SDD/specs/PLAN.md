@@ -33,6 +33,10 @@
 - [ ] Passe no Od (127.0.0.1:7456): BLOQUEADO — Od precisa de sign-up/chave de IA do usuário; enquanto isso o design segue a lei do DESIGN.md
 - [ ] Incorporar o que sobreviver à lei do DESIGN.md (o Od sugere, o token manda)
 
+## Fase 5 — Health em série dos modelos NVIDIA NIM
+
+- [x] [TASK-5-1 — Foundation: contract, schemas, pnpm baseline, CI](./tasks/phase-5/TASK-5-1.md) (evidência no arquivo)
+
 ## Backlog (fora desta entrega)
 
 Ver `BACKLOG.md`.
