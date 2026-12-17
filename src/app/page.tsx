@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getLatestRound, getRanking, getRounds } from "@/features/benchmark/queries";
+import {
+  getLatestRound,
+  getMetricsSeed,
+  getRanking,
+  getRounds,
+} from "@/features/benchmark/queries";
 import { RankingTable } from "@/features/benchmark/ui/ranking-table";
+import { RankingWindow } from "@/features/benchmark/ui/ranking-window";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { MonoLabel, StatusBadge } from "@/shared/ui/status-badge";
 import { StatCard } from "@/shared/ui/stat-card";
@@ -13,10 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [ranking, latest, rounds] = await Promise.all([
+  const [ranking, latest, rounds, metricsSeed] = await Promise.all([
     getRanking(),
     getLatestRound(),
     getRounds(),
+    getMetricsSeed(),
   ]);
 
   const alive = ranking.filter((m) => m.status === "vivo");
@@ -92,7 +99,13 @@ export default async function Home() {
         />
       </section>
 
-      {/* Ranking */}
+      {/* Moving-window ranking (TASK-5-4): means per model over the selected
+          window (3h / 6h / 12h / 24h / 1 week) from the remote series file,
+          seeded server-side so the first paint has no hydration mismatch. */}
+      <RankingWindow initial={metricsSeed} />
+
+      {/* Snapshot daily ranking — kept as it was (TASK-5-4 does not change it):
+          one measured round per day, columns status/model/tok/s/wall/ttft/rac. */}
       <section className="mb-space-2xl">
         <div className="mb-space-md flex items-baseline justify-between">
           <h2 className="font-sans text-headline-lg font-bold text-text-primary">Ranking</h2>
