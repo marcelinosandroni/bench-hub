@@ -31,7 +31,7 @@ function point(overrides: Record<string, unknown> = {}) {
 function seriesFile(overrides: Record<string, unknown> = {}) {
   return {
     generatedAt: "2026-12-17T12:00:00.000Z",
-    cadenceSeconds: 60,
+    cadenceSeconds: 300,
     providers: ["nvidia"],
     models: [{ id: "stepfun-ai/step-5-preview", series: [point()] }],
     ...overrides,
@@ -42,6 +42,7 @@ describe("metrics contract: series.json", () => {
   it("accepts the shipped seed as the contract's first consumer", () => {
     const parsed = parseSeriesFile(seed);
     expect(parsed.cadenceSeconds).toBe(METRICS_CADENCE_SECONDS);
+    expect(parsed.cadenceSeconds).toBe(300);
     expect(parsed.providers).toContain("nvidia");
     expect(parsed.models.length).toBeGreaterThan(0);
     for (const model of parsed.models) {
@@ -139,7 +140,7 @@ describe("metrics contract: series.json", () => {
   });
 
   it("parseSeriesFile throws a named-field error on a mismatch", () => {
-    expect(() => parseSeriesFile(seriesFile({ cadenceSeconds: "60" }))).toThrow(
+    expect(() => parseSeriesFile(seriesFile({ cadenceSeconds: "300" }))).toThrow(
       /series\.json: cadenceSeconds/,
     );
   });
@@ -217,8 +218,8 @@ describe("metrics helpers", () => {
     );
   });
 
-  it("keeps the raw window at six hours and the cadence at sixty seconds", () => {
-    expect(METRICS_CADENCE_SECONDS).toBe(60);
+  it("keeps the raw window at six hours and the cadence at five minutes", () => {
+    expect(METRICS_CADENCE_SECONDS).toBe(300);
     expect(METRICS_RAW_WINDOW_SECONDS).toBe(6 * 60 * 60);
   });
 

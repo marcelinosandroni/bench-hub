@@ -39,6 +39,7 @@
 - [x] [TASK-5-2 — Health UI: sparkline, health board, `/saude`, e2e 3 viewports](./tasks/phase-5/TASK-5-2.md) (evidência no arquivo)
 - [x] [TASK-5-3 — Collector, publisher, crontab tick and Vercel env](./tasks/phase-5/TASK-5-3.md) (evidência no arquivo)
 - [x] [TASK-5-4 — Ranking with a moving window: aggregates, chips and window table on `/`](./tasks/phase-5/TASK-5-4.md) (evidência no arquivo)
+- [x] [TASK-5-5 — 5-minute cadence and probe parameters: 100 tokens, 60s timeout, 3 attempts](./tasks/phase-5/TASK-5-5.md) (evidência no arquivo)
 
 ## Backlog (fora desta entrega)
 

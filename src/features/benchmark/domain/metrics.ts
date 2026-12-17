@@ -4,13 +4,14 @@ import { z } from "zod";
  * Time-series health contract for the NVIDIA NIM models (SDD/specs/tasks/phase-5/TASK-5-1.md).
  *
  * Two static files live on the `metrics-data` branch of the public repo:
- *   metrics/series.json  — 1-minute raw points (last 6h) + 5-minute aggregates (last 7d)
+ *   metrics/series.json  — 5-minute raw points (last 6h) + 5-minute aggregates (last 7d)
  *   metrics/latest.json  — the last point of every model
  * The app reads them over HTTPS; the publisher prunes the oldest points above ~400KB.
  */
 
-export const METRICS_CADENCE_SECONDS = 60;
-/** Raw 1-minute window kept by the publisher: the last 6 hours. */
+/** Probe cadence of the collector/cron tick: every 5 minutes. */
+export const METRICS_CADENCE_SECONDS = 300;
+/** Raw 5-minute window kept by the publisher: the last 6 hours. */
 export const METRICS_RAW_WINDOW_SECONDS = 6 * 60 * 60;
 /** Aggregate 5-minute window kept by the publisher: the last 7 days. */
 export const METRICS_AGGREGATE_WINDOW_SECONDS = 7 * 24 * 60 * 60;
