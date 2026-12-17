@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { findOverflow, findSmallTapTargets } from "./audit";
 
 /**
  * The geometric audit of DESIGN.md §4b.5: it catches the class of bug that
@@ -9,14 +10,7 @@ test.describe("ranking", () => {
   test("no horizontal scroll on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    const overflow = await page.evaluate(() => {
-      const doc = document.documentElement;
-      const offenders = [...document.querySelectorAll("*")]
-        .filter((el) => el.getBoundingClientRect().right > doc.clientWidth + 1)
-        .map((el) => `${el.tagName}.${el.className}`.slice(0, 80))
-        .slice(0, 5);
-      return { scrollWidth: doc.scrollWidth, clientWidth: doc.clientWidth, offenders };
-    });
+    const overflow = await findOverflow(page);
     expect(overflow.offenders, `overflowing: ${overflow.offenders.join(", ")}`).toHaveLength(0);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
   });
@@ -24,14 +18,7 @@ test.describe("ranking", () => {
   test("every tap target is at least 44px", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    const small = await page.evaluate(() =>
-      [...document.querySelectorAll("a, button")]
-        .filter((el) => {
-          const r = el.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44);
-        })
-        .map((el) => `${el.tagName} "${(el.textContent ?? "").trim().slice(0, 30)}"`),
-    );
+    const small = await findSmallTapTargets(page);
     expect(small, `too small: ${small.join(", ")}`).toHaveLength(0);
   });
 
