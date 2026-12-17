@@ -25,8 +25,10 @@ export function StatCard({
   return (
     <div className="group relative overflow-hidden rounded-lg border border-border-subtle bg-surface-raised p-space-md transition-colors duration-200 hover:border-border-prominent hover:bg-surface-overlay focus-within:border-primary">
       <div
-        className="pointer-events-none absolute -top-12 -right-12 h-24 w-24 rounded-full opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        style={{ backgroundColor: "var(--kpi-accent-glow)" }}
+        className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+        style={{
+          backgroundImage: "radial-gradient(circle at 100% 0%, var(--kpi-accent-glow), transparent 55%)",
+        }}
         aria-hidden
       />
       <div className="flex items-center gap-space-xs">

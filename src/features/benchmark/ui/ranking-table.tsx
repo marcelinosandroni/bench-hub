@@ -60,7 +60,7 @@ export function RankingTable({ models }: { models: ModelRound[] }) {
                 <td className="py-space-sm pr-space-md align-middle">
                   <Link
                     href={`/modelo/${encodeURIComponent(m.id)}`}
-                    className={`font-mono text-code-inline no-underline transition-colors duration-200 hover:text-primary ${
+                    className={`inline-flex min-h-11 items-center font-mono text-code-inline no-underline transition-colors duration-200 hover:text-primary ${
                       dead ? "text-text-muted" : "text-text-primary"
                     }`}
                   >

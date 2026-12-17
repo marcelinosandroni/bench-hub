@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getLatestRound, getRanking, getRounds } from "@/features/benchmark/queries";
 import { RankingTable } from "@/features/benchmark/ui/ranking-table";
+import { EmptyState } from "@/shared/ui/empty-state";
 import { MonoLabel, StatusBadge } from "@/shared/ui/status-badge";
 import { StatCard } from "@/shared/ui/stat-card";
 
@@ -32,16 +34,19 @@ export default async function Home() {
   return (
     <main className="mx-auto w-full max-w-[1320px] flex-1 px-gutter md:px-gutter-desktop">
       {/* Nav rail — glass, hairline (DESIGN §3) */}
-      <nav
-        className="sticky top-0 z-10 -mx-gutter mb-space-2xl flex items-center justify-between border-b border-border-subtle px-gutter py-space-md backdrop-blur-[12px] md:-mx-gutter-desktop md:px-gutter-desktop"
-        style={{ backgroundColor: "rgba(10,13,18,0.82)" }}
-      >
-        <div className="flex items-center gap-space-md">
+      <nav className="sticky top-0 z-10 -mx-gutter mb-space-2xl flex flex-wrap items-center justify-between gap-x-space-md gap-y-space-sm border-b border-border-subtle bg-surface-base/80 px-gutter py-space-md backdrop-blur-[12px] md:-mx-gutter-desktop md:px-gutter-desktop">
+        <div className="flex min-w-0 items-center gap-space-md">
           <span className="font-sans text-headline-sm font-semibold text-text-primary">Bench Hub</span>
           <MonoLabel>modelos · provider nim</MonoLabel>
         </div>
-        <div className="flex items-center gap-space-md">
+        <div className="flex shrink-0 items-center gap-space-md">
           {latest ? <StatusBadge variant="highlight">rodada {latest.date}</StatusBadge> : null}
+          <Link
+            href="/saude"
+            className="inline-flex min-h-11 items-center rounded border border-border-subtle px-3 font-mono text-label-mono uppercase tracking-[0.06em] text-text-secondary no-underline transition-colors duration-200 hover:border-border-prominent hover:text-text-primary"
+          >
+            saúde
+          </Link>
         </div>
       </nav>
 
@@ -98,14 +103,11 @@ export default async function Home() {
           </MonoLabel>
         </div>
         {ranking.length === 0 ? (
-          <div className="rounded-lg border border-border-subtle bg-surface-raised p-space-xl text-center">
-            <MonoLabel>sem rodada</MonoLabel>
-            <p className="mt-space-sm font-sans text-body-md text-text-secondary">
-              Nenhuma rodada medida ainda. Rode a skill{" "}
-              <code className="font-mono text-code-inline text-text-primary">model-benchmark</code>{" "}
-              no host e exporte o snapshot.
-            </p>
-          </div>
+          <EmptyState label="sem rodada" title="Nenhuma rodada medida ainda.">
+            Rode a skill{" "}
+            <code className="font-mono text-code-inline text-text-primary">model-benchmark</code> no
+            host e exporte o snapshot.
+          </EmptyState>
         ) : (
           <div className="rounded-lg border border-border-subtle bg-surface-raised px-space-md py-space-sm md:px-space-lg">
             <RankingTable models={ranking} />
