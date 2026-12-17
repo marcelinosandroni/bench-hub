@@ -19,6 +19,11 @@ Windows:
 Publishing is a plain commit on the orphan branch `metrics-data` of the public
 repo (raw.githubusercontent.com), done from a small local clone under
 ~/.hermes/state/nim-metrics-repo. No deploy, no secrets.
+
+Every publish also guarantees `vercel.json` at the branch root with
+{"git": {"deploymentEnabled": {"metrics-data": false}}} so the Vercel project
+skips preview deployments for this branch (the config only counts when it lives
+on the pushed branch itself).
 """
 import collections
 import datetime as dt
@@ -39,6 +44,7 @@ REMOTE = os.environ.get(
     "NIM_METRICS_REMOTE", "https://github.com/marcelinosandroni/bench-hub.git"
 )
 BRANCH = os.environ.get("NIM_METRICS_BRANCH", "metrics-data")
+VERCEL_FILE = "vercel.json"
 MAX_BYTES = int(os.environ.get("NIM_METRICS_MAX_BYTES", str(400 * 1024)))
 RAW_WINDOW = 6 * 60 * 60
 AGG_WINDOW = 7 * 24 * 60 * 60
@@ -230,6 +236,26 @@ def build_latest(series_doc):
     return {"ts": series_doc["generatedAt"], "models": latest_models}
 
 
+def vercel_bytes():
+    """Vercel config that disables preview deployments for BRANCH."""
+    doc = {"git": {"deploymentEnabled": {BRANCH: False}}}
+    return (json.dumps(doc, indent=2) + "\n").encode("utf-8")
+
+
+def ensure_vercel_json(path):
+    """Write vercel.json when missing or stale; returns True when it changed."""
+    raw = vercel_bytes()
+    try:
+        with open(path, "rb") as fh:
+            if fh.read() == raw:
+                return False
+    except OSError:
+        pass
+    with open(path, "wb") as fh:
+        fh.write(raw)
+    return True
+
+
 def git(args, check=True):
     proc = subprocess.run(["git", *args], cwd=REPO_DIR, capture_output=True, text=True)
     if check and proc.returncode != 0:
@@ -312,26 +338,31 @@ def write_and_push(series_doc, series_raw, latest_doc, latest_raw, log):
                     existing_latest = json.load(fh)
             except (ValueError, OSError):
                 existing_latest = None
-        if (
+        metrics_changed = not (
             isinstance(existing, dict)
             and existing.get("models") == series_doc["models"]
             and existing.get("providers") == series_doc["providers"]
             and existing.get("cadenceSeconds") == series_doc["cadenceSeconds"]
             and isinstance(existing_latest, dict)
             and existing_latest == latest_doc
-        ):
-            log("publish: unchanged")
-            return 0
+        )
+        if metrics_changed:
+            with open(series_path, "wb") as fh:
+                fh.write(series_raw)
+            with open(latest_path, "wb") as fh:
+                fh.write(latest_raw)
+        ensure_vercel_json(os.path.join(REPO_DIR, VERCEL_FILE))
 
-        with open(series_path, "wb") as fh:
-            fh.write(series_raw)
-        with open(latest_path, "wb") as fh:
-            fh.write(latest_raw)
-        git(["add", "metrics/series.json", "metrics/latest.json"])
+        git(["add", "metrics/series.json", "metrics/latest.json", VERCEL_FILE])
         if git(["diff", "--cached", "--quiet"], check=False).returncode == 0:
             log("publish: unchanged")
             return 0
-        git(["commit", "-q", "-m", "chore(metrics): update NIM health series"])
+        message = (
+            "chore(metrics): update NIM health series"
+            if metrics_changed
+            else "chore(vercel): keep vercel.json on metrics-data"
+        )
+        git(["commit", "-q", "-m", message])
         sha = git(["rev-parse", "--short", "HEAD"]).stdout.strip()
         push = git(["push", "-q", "origin", BRANCH], check=False)
         if push.returncode == 0:
