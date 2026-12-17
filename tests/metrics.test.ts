@@ -151,6 +151,7 @@ describe("metrics contract: latest.json", () => {
       ts: "2026-12-17T12:00:00.000Z",
       models: [
         {
+          ts: "2026-12-17T12:00:00.000Z",
           id: "m",
           ok: false,
           ttft: null,
@@ -171,6 +172,7 @@ describe("metrics contract: latest.json", () => {
       ts: "2026-12-17T12:00:00.000Z",
       models: [
         {
+          ts: "2026-12-17T12:00:00.000Z",
           id: "m",
           ok: false,
           ttft: null,
@@ -178,6 +180,25 @@ describe("metrics contract: latest.json", () => {
           tps_tot: null,
           out: null,
           rac: null,
+          error: null,
+        },
+      ],
+    };
+    expect(LatestFileSchema.safeParse(base).success).toBe(false);
+  });
+
+  it("requires ts on every latest model row", () => {
+    const base = {
+      ts: "2026-12-17T12:00:00.000Z",
+      models: [
+        {
+          id: "m",
+          ok: true,
+          ttft: 0.5,
+          tps_out: 40,
+          tps_tot: 60,
+          out: 120,
+          rac: 0,
           error: null,
         },
       ],
@@ -226,6 +247,7 @@ describe("metrics helpers", () => {
     expect(latest.ts).toBe(file.generatedAt);
     expect(latest.models.map((m) => m.id)).toEqual(["a"]);
     expect(latest.models[0]).toEqual({
+      ts: "2026-12-17T12:01:00.000Z",
       id: "a",
       ok: true,
       ttft: 1.5,
