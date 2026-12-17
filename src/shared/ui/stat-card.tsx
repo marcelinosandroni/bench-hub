@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 /**
  * Stat card — DESIGN.md §5: mono header (label-mono) with optional status dot,
  * the number (metric-stat) and an annotated subtext carrying unit, window and

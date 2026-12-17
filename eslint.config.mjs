@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Template docs and reference themes are not app code.
+    "SDD/**",
   ]),
 ]);
 
