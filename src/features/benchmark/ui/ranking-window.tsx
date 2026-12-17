@@ -15,7 +15,7 @@ import {
 type SyncState = "pending" | "ok" | "offline";
 
 const FETCH_TIMEOUT_MS = 8_000;
-/** Revalidate the remote series every 60s with a cache-busting query string. */
+/** Revalidate the remote series on the contract cadence with a cache-busting query string. */
 const POLL_MS = 60_000;
 
 const fmt = (value: number | null, digits: number): string =>
@@ -27,7 +27,7 @@ const fmt = (value: number | null, digits: number): string =>
  * - receives the server seed so the first paint is complete and deterministic
  *   (no hydration mismatch: the window is anchored on the file's `generatedAt`,
  *   not on the browser clock);
- * - polls the remote `series.json` with cache-bust every 60s; a failed poll or
+ * - polls the remote `series.json` with cache-bust on the contract cadence; a failed poll or
  *   a 404 keeps the last known data and flags the fallback;
  * - shows the moving averages per model for the selected window (3h / 6h / 12h
  *   / 24h / 1 week; default 24h), ordered by availability then average TTFT.
@@ -126,7 +126,7 @@ export function RankingWindow({ initial }: { initial: SeriesFile }) {
 
       {rows.length === 0 ? (
         <EmptyState label="sem série" title="Nenhuma leitura de saúde ainda.">
-          O arquivo de série ainda não tem modelos. A tabela volta a ler o remoto a cada minuto.
+          O arquivo de série ainda não tem modelos. A tabela volta a ler o remoto a cada {file.cadenceSeconds}s.
         </EmptyState>
       ) : emptyWindow ? (
         <EmptyState label={`janela ${selected.label}`} title="Nenhuma leitura nesta janela.">

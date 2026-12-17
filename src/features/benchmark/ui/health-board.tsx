@@ -37,7 +37,7 @@ function rangeText(series: readonly MetricsPoint[], accessor: (p: MetricsPoint) 
 /**
  * Health board — client island of /saude. Receives the seed from the server
  * (so the first paint is complete and deterministic) and polls the remote
- * series file every 60s. A failed poll or a 404 keeps the last known data
+ * series file on the contract cadence (HEALTH_POLL_MS). A failed poll or a 404 keeps the last known data
  * and flips a discreet freshness indicator; nothing is blanked.
  */
 export function HealthBoard({ initial }: { initial: SeriesFile }) {
@@ -103,7 +103,7 @@ export function HealthBoard({ initial }: { initial: SeriesFile }) {
   if (rows.length === 0) {
     return (
       <EmptyState label="sem série" title="Nenhuma leitura de saúde ainda.">
-        O arquivo de série ainda não tem modelos. O painel volta a ler o remoto a cada minuto.
+        O arquivo de série ainda não tem modelos. O painel volta a ler o remoto a cada {file.cadenceSeconds}s.
       </EmptyState>
     );
   }

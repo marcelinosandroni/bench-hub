@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  METRICS_AGGREGATE_WINDOW_SECONDS,
+  METRICS_CADENCE_SECONDS,
+  METRICS_RAW_WINDOW_SECONDS,
+} from "@/features/benchmark/domain/metrics";
 import { getMetricsSeed } from "@/features/benchmark/queries";
 import { HealthBoard } from "@/features/benchmark/ui/health-board";
 import { EmptyState } from "@/shared/ui/empty-state";
@@ -8,7 +13,7 @@ import { MonoLabel } from "@/shared/ui/status-badge";
 export const metadata: Metadata = {
   title: "Saúde dos modelos",
   description:
-    "Série de saúde dos modelos NVIDIA NIM: uptime, TTFT e velocidade de tokens a cada minuto nas últimas 6 horas, com agregados de 5 minutos por 7 dias.",
+    `Série de saúde dos modelos NVIDIA NIM: uptime, TTFT e velocidade de tokens a cada ${METRICS_CADENCE_SECONDS} segundos nas últimas ${METRICS_RAW_WINDOW_SECONDS / 3600} horas, com agregados de 5 minutos por ${METRICS_AGGREGATE_WINDOW_SECONDS / 86400} dias.`,
 };
 
 export default async function HealthPage() {
@@ -43,7 +48,7 @@ export default async function HealthPage() {
         <p className="mt-space-md max-w-[65ch] font-sans text-body-lg text-text-secondary">
           Cada ponto é uma leitura real do provider, a cada {seed.cadenceSeconds} segundos: ok ou
           falha, TTFT e velocidade de tokens. A linha quebra onde a leitura falhou — falha é buraco,
-          não zero. O painel relê a série pública a cada minuto; se o remoto não responder, fica o
+          não zero. O painel relê a série pública a cada {seed.cadenceSeconds} segundos; se o remoto não responder, fica o
           último dado conhecido.
         </p>
       </header>
@@ -66,7 +71,7 @@ export default async function HealthPage() {
       <footer className="mb-space-3xl border-t border-border-subtle pt-space-lg">
         <MonoLabel>método</MonoLabel>
         <p className="mt-space-sm max-w-[75ch] font-sans text-body-sm text-text-muted">
-          Contrato: um ponto por minuto nas últimas 6h, agregados de 5 min por 7 dias, teto de 400 KB
+          Contrato: um ponto a cada {seed.cadenceSeconds} s nas últimas {METRICS_RAW_WINDOW_SECONDS / 3600}h, agregados de 5 min por {METRICS_AGGREGATE_WINDOW_SECONDS / 86400} dias, teto de 400 KB
           por arquivo. Indicadores (24h) usam só as leituras do último dia da série; falhas contam no
           uptime e ficam fora de TTFT e tok/s. Fonte:{" "}
           <code className="font-mono text-code-inline text-text-muted">metrics/series.json</code> no
