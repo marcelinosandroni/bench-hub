@@ -38,6 +38,7 @@
 - [x] [TASK-5-1 — Foundation: contract, schemas, pnpm baseline, CI](./tasks/phase-5/TASK-5-1.md) (evidência no arquivo)
 - [x] [TASK-5-2 — Health UI: sparkline, health board, `/saude`, e2e 3 viewports](./tasks/phase-5/TASK-5-2.md) (evidência no arquivo)
 - [x] [TASK-5-3 — Collector, publisher, crontab tick and Vercel env](./tasks/phase-5/TASK-5-3.md) (evidência no arquivo)
+- [x] [TASK-5-4 — Ranking with a moving window: aggregates, chips and window table on `/`](./tasks/phase-5/TASK-5-4.md) (evidência no arquivo)
 
 ## Backlog (fora desta entrega)
 
