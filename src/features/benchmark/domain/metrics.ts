@@ -84,6 +84,7 @@ export const SeriesFileSchema = z.object({
 
 export const LatestModelSchema = z
   .object({
+    ts: IsoTimestampSchema,
     id: z.string().min(1),
     ...MetricFields,
   })
@@ -140,6 +141,7 @@ export function latestFromSeries(file: SeriesFile): LatestFile {
     const last = latestPointOf(model);
     if (!last) continue;
     models.push({
+      ts: last.ts,
       id: model.id,
       ok: last.ok,
       ttft: last.ttft,

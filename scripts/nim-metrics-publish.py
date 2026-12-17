@@ -6,7 +6,7 @@ the contract in src/features/benchmark/domain/metrics.ts:
 
   metrics/series.json  {generatedAt, cadenceSeconds: 60, providers: ["nvidia"],
                         models: [{id, series: [point, ...]}]}
-  metrics/latest.json  {ts, models: [{id, ...last point fields}]}
+  metrics/latest.json  {ts, models: [{ts, id, ...last point fields}]}
 
 Windows:
   - raw 1-minute samples of the last 6h;
@@ -224,7 +224,7 @@ def build_latest(series_doc):
         if not model["series"]:
             continue
         last = model["series"][-1]
-        row = {"id": model["id"]}
+        row = {"ts": last["ts"], "id": model["id"]}
         row.update({field: last[field] for field in FIELDS})
         latest_models.append(row)
     return {"ts": series_doc["generatedAt"], "models": latest_models}
@@ -305,12 +305,20 @@ def write_and_push(series_doc, series_raw, latest_doc, latest_raw, log):
                     existing = json.load(fh)
             except (ValueError, OSError):
                 existing = None
+        existing_latest = None
+        if os.path.exists(latest_path):
+            try:
+                with open(latest_path, "r", encoding="utf-8") as fh:
+                    existing_latest = json.load(fh)
+            except (ValueError, OSError):
+                existing_latest = None
         if (
             isinstance(existing, dict)
             and existing.get("models") == series_doc["models"]
             and existing.get("providers") == series_doc["providers"]
             and existing.get("cadenceSeconds") == series_doc["cadenceSeconds"]
-            and os.path.exists(latest_path)
+            and isinstance(existing_latest, dict)
+            and existing_latest == latest_doc
         ):
             log("publish: unchanged")
             return 0
