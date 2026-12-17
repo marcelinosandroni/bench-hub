@@ -1,15 +1,26 @@
 import "server-only";
 import { cache } from "react";
 import consolidated from "./infrastructure/snapshots/snapshot.json";
+import metricsSeedJson from "./infrastructure/metrics/seed.json";
 import {
   rankModels,
   SnapshotSchema,
   type ModelRound,
   type Round,
 } from "./domain/round";
+import {
+  buildRemoteSeriesUrl,
+  latestFromSeries,
+  SeriesFileSchema,
+  type LatestFile,
+  type SeriesFile,
+} from "./domain/metrics";
 
 /** The boundary is validated: a snapshot that does not match is a bug, not data. */
 const snapshot = SnapshotSchema.parse(consolidated);
+
+/** Static seed of the time-series contract; the live file is fetched remotely. */
+const metricsSeed: SeriesFile = SeriesFileSchema.parse(metricsSeedJson);
 
 export const getRounds = cache(async (): Promise<Round[]> => snapshot.rounds);
 
@@ -35,3 +46,13 @@ export const getModel = cache(async (id: string): Promise<ModelRound | null> => 
   const latest = snapshot.rounds.at(-1);
   return latest?.models.find((m) => m.id === id) ?? null;
 });
+
+/** Time-series seed shipped with the app until the remote file is wired in. */
+export const getMetricsSeed = cache(async (): Promise<SeriesFile> => metricsSeed);
+
+/** Latest row per model derived from the seed (`latest.json` shape). */
+export const getMetricsSeedLatest = cache(async (): Promise<LatestFile> =>
+  latestFromSeries(metricsSeed),
+);
+
+export { buildRemoteSeriesUrl };
