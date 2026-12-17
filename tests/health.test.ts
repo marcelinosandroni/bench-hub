@@ -220,8 +220,8 @@ describe("parse boundary of health payloads", () => {
     const latest = parseLatestFile({
       ts: NOW,
       models: [
-        { id: "a/model", ok: true, ttft: 1.2, tps_out: 40, tps_tot: 60, out: 120, rac: 0, error: null },
-        { id: "b/model", ok: false, ttft: null, tps_out: null, tps_tot: null, out: null, rac: null, error: "timeout" },
+        { ts: NOW, id: "a/model", ok: true, ttft: 1.2, tps_out: 40, tps_tot: 60, out: 120, rac: 0, error: null },
+        { ts: NOW, id: "b/model", ok: false, ttft: null, tps_out: null, tps_tot: null, out: null, rac: null, error: "timeout" },
       ],
     });
     expect(latest.models).toHaveLength(2);
