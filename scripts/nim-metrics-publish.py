@@ -4,12 +4,12 @@
 Reads ~/.hermes/state/nim-metrics.jsonl and produces the two static files of
 the contract in src/features/benchmark/domain/metrics.ts:
 
-  metrics/series.json  {generatedAt, cadenceSeconds: 60, providers: ["nvidia"],
+  metrics/series.json  {generatedAt, cadenceSeconds: 300, providers: ["nvidia"],
                         models: [{id, series: [point, ...]}]}
   metrics/latest.json  {ts, models: [{ts, id, ...last point fields}]}
 
 Windows:
-  - raw 1-minute samples of the last 6h;
+  - raw samples on the cadence grid (5 minutes) of the last 6h;
   - 5-minute aggregates from 7d ago up to the start of the raw window
     (no duplicated timeline: raw covers [now-6h, now], buckets cover
     [now-7d, now-6h));
@@ -43,7 +43,7 @@ MAX_BYTES = int(os.environ.get("NIM_METRICS_MAX_BYTES", str(400 * 1024)))
 RAW_WINDOW = 6 * 60 * 60
 AGG_WINDOW = 7 * 24 * 60 * 60
 BUCKET_SECONDS = 300
-CADENCE = 60
+CADENCE = int(os.environ.get("NIM_METRICS_CADENCE_SECONDS", "300"))
 PROVIDERS = ["nvidia"]
 
 FIELDS = ("ok", "ttft", "tps_out", "tps_tot", "out", "rac", "error")
@@ -156,19 +156,19 @@ def aggregate(bucket_start, records):
 
 def build_models(samples, now):
     raw_cut = now - RAW_WINDOW
-    raw = collections.defaultdict(dict)  # model -> minute ts -> record
+    raw = collections.defaultdict(dict)  # model -> cadence-grid ts -> record
     buckets = collections.defaultdict(lambda: collections.defaultdict(list))
     for rec in samples:
         if rec["ts"] >= raw_cut:
-            minute = int(rec["ts"] // 60 * 60)
-            raw[rec["model"]][minute] = rec
+            slot = int(rec["ts"] // CADENCE * CADENCE)
+            raw[rec["model"]][slot] = rec
         else:
             start = int(rec["ts"] // BUCKET_SECONDS * BUCKET_SECONDS)
             buckets[rec["model"]][start].append(rec)
 
     models = []
     for model in sorted(set(raw) | set(buckets)):
-        series = [point_of(raw[model][minute]) for minute in sorted(raw[model])]
+        series = [point_of(raw[model][slot]) for slot in sorted(raw[model])]
         series += [
             aggregate(start, buckets[model][start]) for start in sorted(buckets[model])
         ]

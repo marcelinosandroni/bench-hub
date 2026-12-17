@@ -187,7 +187,7 @@ describe("model health rows", () => {
 
 describe("freshness helpers", () => {
   it("polls at the contract's cadence", () => {
-    expect(HEALTH_POLL_MS).toBe(60_000);
+    expect(HEALTH_POLL_MS).toBe(300_000);
   });
 
   it("formats age in pt-BR at human thresholds", () => {
@@ -212,6 +212,8 @@ describe("freshness helpers", () => {
     expect(freshnessState(121, 60)).toBe("lagging");
     expect(freshnessState(1800, 60)).toBe("lagging");
     expect(freshnessState(1801, 60)).toBe("stale");
+    expect(freshnessState(600, 300)).toBe("live");
+    expect(freshnessState(601, 300)).toBe("lagging");
   });
 });
 
