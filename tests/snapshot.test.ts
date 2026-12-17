@@ -30,7 +30,7 @@ describe("snapshot contract", () => {
     expect(lastAlive).toBeLessThan(firstDead === -1 ? Infinity : firstDead + 1);
     const walls = ranked
       .filter((m) => m.status === "vivo")
-      .map((m) => m.speed?.wall ?? Number.POSITIVE_INFINITY);
+      .map((m) => m.speed?.wall ?? m.health?.wall ?? Number.POSITIVE_INFINITY);
     const sorted = [...walls].sort((a, b) => a - b);
     expect(walls).toEqual(sorted);
   });
